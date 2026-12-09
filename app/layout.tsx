@@ -1,59 +1,37 @@
 import "@/app/globals.css";
-import Image from "next/image";
-import { Manrope } from "next/font/google";
+import { Fraunces, Instrument_Sans } from "next/font/google";
 import PlausibleProvider from "next-plausible";
-import gradientImg from "@/public/gradient.webp";
 
-import { Header } from "@/components/header";
-import { Footer } from "@/components/footer";
+import { SiteShell } from "@/components/shell/site-shell";
 import { constructMetadata } from "@/lib/utils";
-import { ThemeProvider } from "@/components/misc/(theme)/theme-provider";
 
-const font = Manrope({
-  weight: "400",
+const display = Fraunces({
   subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+  style: ["normal", "italic"],
 });
 
-interface ChildrenProps {
-  readonly children: React.ReactNode;
-}
+const body = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
 
 export const metadata = constructMetadata();
 
-export default function RootLayout({ children }: ChildrenProps) {
+export default function RootLayout({
+  children,
+}: {
+  readonly children: React.ReactNode;
+}) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <head>
         <PlausibleProvider enabled domain="abdullahsidd.vercel.app" />
       </head>
-      <body className={font.className}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <div className="container max-w-2xl mx-auto min-h-screen flex flex-col px-4 py-5">
-            <div className="flex-1">
-              <Header />
-              {children}
-            </div>
-            <Footer />
-            <Image
-              className="absolute left-0 md:left-1/2 top-0 -z-10 -translate-x-1/2 lg:scale-100 object-cover w-full"
-              src={gradientImg}
-              role="presenation"
-              alt="Gradient background"
-              priority
-            />
-          </div>
-          <noscript>
-            <p className="bg-yellow-100 mx-auto text-center p-2">
-              JavaScript is disabled. Some functionalities might not work
-              properly.
-            </p>
-          </noscript>
-        </ThemeProvider>
+      <body>
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );

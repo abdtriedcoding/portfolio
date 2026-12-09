@@ -1,72 +1,138 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "abdullah sidd // about",
-  description: "Most of the things you (maybe) want to know about me.",
-};
+import { PageHeading } from "@/components/editorial/page-heading";
+import { constructMetadata } from "@/lib/utils";
+
+export const metadata: Metadata = constructMetadata({
+  title: "About — Abdullah",
+  description:
+    "Full-stack engineer with two years and seven months shipping TypeScript products for US and UK clients. Roles, education and awards.",
+});
+
+const roles = [
+  {
+    company: "Innostax Technologies LLC",
+    title: "Software Engineer (SDE 1)",
+    period: "Feb 2025 — Present",
+    place: "Gurugram, India",
+    project: "Pegasus, equestrian event platform for a client in London",
+    stack:
+      "Next.js 15 · React 19 · TypeScript · NestJS · PostgreSQL · shadcn/ui · Zustand · Resend",
+    points: [
+      "Own the frontend on an eight-person team for a platform with 3,000+ registered users and about 1,000 published events, covering search, filtering, bookmarks and ticket purchases; cut LCP by about 30 percent to 1.8–2.1s.",
+      "Designed workspace-based multi-tenant architecture that keeps each organization's events, teams and data separate across workspaces.",
+      "Built role-based onboarding for seven participant types and delivered eight or more core NestJS REST modules covering auth, registration, users, notifications and dashboards, plus event publishing end to end.",
+      "Raised registration completion to about 72 percent (+15 percent) by refactoring multi-step validation and state persistence, and manage global client state with Zustand.",
+    ],
+  },
+  {
+    company: "Cyper Studio",
+    title: "Frontend Developer",
+    period: "May 2024 — Jan 2025",
+    place: "Noida, India",
+    project: "EnergyHire, energy recruiting marketplace for a client in Austin",
+    stack:
+      "Next.js · React · TypeScript · Node.js · Express · MongoDB · Prisma · Sanity CMS · GPT-4o",
+    points: [
+      "Built GPT-4o and PDF resume parsing that auto-filled about 80 percent of candidate profiles, removing most manual data entry for roughly 1,000 users.",
+      "Raised Lighthouse from 62 to 94 with Next.js SSR, JSON-LD structured data and sitemaps, growing organic traffic by 40 percent.",
+      "Built the REST APIs behind candidate and employer flows (profiles, job-posting wizard, job board, application tracking), then migrated the backend to Prisma ORM for type safety.",
+      "Structured the job-posting wizard as a schema-validated multi-step form with autosaved drafts, and application tracking as cursor-paginated Prisma queries with optimistic stage updates.",
+    ],
+  },
+];
 
 const AboutPage = () => {
   return (
-    <div className="md:mt-8 lg:mt-10 pt-8 pb-16">
-      <h1 className="text-2xl font-bold pb-8">About</h1>
+    <div className="px-5 pb-16 sm:px-8 lg:px-14 xl:px-20">
+      <PageHeading
+        index="02"
+        title="The record."
+        intro="Full-stack engineer with two years and seven months in production, shipping TypeScript products end to end for US and UK clients. I take a product from the React interface through the NestJS API down to PostgreSQL, then build the AI layer on top: RAG, agents and streaming. I stay for the measurement."
+      />
 
-      <div className="flex flex-col gap-16 dark:text-zinc-200">
-        <section className="flex flex-col md:flex-row gap-1 md:gap-9">
-          <h2 className="md:w-28 text-zinc-400 font-medium shrink-0 md:text-left">
-            Who am I
-          </h2>
-          <div className="flex flex-col gap-6">
-            <p>
-              Hi there<span className="wave mx-1">👋🏻</span> I&apos;m Abdullah, a
-              19-year-old guy, passionate about programming.
-            </p>
-            <p>
-              My interest in computers started at a very young age, and I was
-              very eager to learn as much as I could about them. I remember my
-              first website that I made years ago, which had a terrible
-              interface and design.I have always had a strong interest in
-              computers and technology. From a young age, I was eager to learn
-              as much as possible. One of my earliest experiences with computers
-              was creating my own portfolio website.
-            </p>
-            <p>
-              After this, I became more and more interested in web development
-              and began to find resources to learn more about it. I watched many
-              video tutorials, read through documentation and articles. The
-              first programming language I learned was C, and from there, I also
-              learned Python and Java but find in love with javascript. In
-              addition to working with programming languages, I have also
-              experimented with databases and have found that Firebase is my
-              favorite so far. I have also used MySQL and Supabase few time.
-            </p>
-            <p>
-              Currently, I&apos;m looking for an intern position as a full stack
-              developer.
-            </p>
-          </div>
-        </section>
-        <section className="flex flex-col md:flex-row gap-1 md:gap-9">
-          <h2 className="md:w-28 text-zinc-400 font-medium shrink-0 md:text-left">
-            How I Tech
-          </h2>
-          <div className="flex flex-col gap-6">
-            <p>
-              As a full-stack developer, my primary focus involves handling both
-              backend operations and user interface development. For robust
-              tasks requiring performance and scalability,I use React (Next.js)
-              for creating user interfaces, and I enhance the styling with
-              TailwindCss and mostly Firebase for backend operations.
-            </p>
-            <p>
-              I have 3 years of experience working with these technologies, as
-              well as experience in other languages such as TypeScript.
-            </p>
-            <p>
-              In a nutshell, I&apos;m all about breaking down complex tech
-              stuff, building cool things, and having some fun along the way!
-            </p>
-          </div>
-        </section>
+      <section className="mt-14 sm:mt-20">
+        <div className="flex items-baseline justify-between border-b border-line pb-4">
+          <h2 className="font-display text-xl tracking-[-0.01em]">Employment</h2>
+          <span className="text-[10px] text-faint">2024 to now</span>
+        </div>
+
+        {roles.map((role, i) => (
+          <article
+            key={role.company}
+            className="grid gap-6 border-b border-line py-8 sm:py-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16"
+          >
+            <div>
+              <span className="text-[10px] tabular-nums text-faint">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-2 font-display text-[1.9rem] leading-[1.05] tracking-[-0.02em]">
+                {role.company}
+              </h3>
+              <p className="mt-2 text-[13px]">{role.title}</p>
+              <p className="mt-3 text-[11px] text-accent">{role.period}</p>
+              <p className="mt-1 text-[11px] text-muted">{role.place}</p>
+            </div>
+            <div>
+              <p className="border-l border-accent pl-4 text-[14px] leading-relaxed">
+                {role.project}
+              </p>
+              <ul className="mt-5 space-y-3">
+                {role.points.map((point) => (
+                  <li
+                    key={point}
+                    className="flex gap-3 text-[13px] leading-relaxed text-muted"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-[0.65em] h-px w-3 shrink-0 bg-accent opacity-60"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 border-t border-line pt-3 text-[10px] leading-relaxed text-faint">
+                {role.stack}
+              </p>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <div className="mt-12 grid gap-8 text-[13px] sm:grid-cols-2 sm:gap-16">
+        <div>
+          <p className="text-[10px] text-faint">Education</p>
+          <p className="mt-2">B.Tech, Computer Science Engineering</p>
+          <p className="mt-1 text-[12px] leading-relaxed text-muted">
+            Sharda University, Greater Noida, UP, 2021–2025, CGPA 8.6/10
+          </p>
+        </div>
+        <div>
+          <p className="text-[10px] text-faint">Recognition</p>
+          <p className="mt-2">
+            Star Performer Award, 2025, Innostax Technologies.{" "}
+            <a
+              href="https://drive.google.com/file/d/1TzlXOuan2YGH3HgY9wBuYm76JKBpGNU4/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="u-link"
+            >
+              Certificate
+            </a>
+          </p>
+          <p className="mt-1 text-[12px] leading-relaxed text-muted">
+            Winner, Stage 1, Google “Solving for India” Hackathon, 2023, Sharda
+            University.{" "}
+            <a
+              href="https://drive.google.com/file/d/1y2vbl2pwTKLPHVvtmhXR0Hb5nfmjPMka/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="u-link"
+            >
+              Certificate
+            </a>
+          </p>
+        </div>
       </div>
     </div>
   );

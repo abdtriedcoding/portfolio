@@ -6,45 +6,46 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+const siteUrl = process.env.NEXT_PUBLIC_DOMAIN || "https://abdullahsidd.vercel.app";
+
 export function constructMetadata({
-  title = "abdullah sidd",
-  description = "19yo Software Engineer, India",
+  title = "Abdullah — Full-stack AI engineer",
+  description = "Full-stack AI engineer shipping TypeScript products end to end for US and UK clients, from React and Next.js interfaces to NestJS APIs, PostgreSQL, and production AI agents. Selected work, measured results, and how to get in touch.",
   image = "/socialphoto.webp",
-  icons = [
-    {
-      media: "(prefers-color-scheme: light)",
-      url: "/logo.ico",
-      href: "/logo.ico",
-    },
-    {
-      media: "(prefers-color-scheme: dark)",
-      url: "/logo-dark.ico",
-      href: "/logo-dark.ico",
-    },
-  ],
   noIndex = false,
 }: {
   title?: string;
   description?: string;
   image?: string;
-  icons?: {
-    media: string;
-    url: string;
-    href: string;
-  }[];
   noIndex?: boolean;
 } = {}): Metadata {
   return {
     title,
     description,
+    applicationName: "Abdullah",
+    authors: [{ name: "Abdullah", url: siteUrl }],
+    creator: "@abdtriedcoding",
+    publisher: "Abdullah",
+    category: "technology",
+    keywords: [
+      "Abdullah",
+      "full-stack engineer",
+      "AI engineer",
+      "React",
+      "Next.js",
+      "NestJS",
+      "PostgreSQL",
+      "TypeScript",
+      "Gurugram",
+    ],
     openGraph: {
+      type: "website",
+      locale: "en_US",
+      siteName: "Abdullah",
       title,
       description,
-      images: [
-        {
-          url: image,
-        },
-      ],
+      url: siteUrl,
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
@@ -53,13 +54,15 @@ export function constructMetadata({
       images: [image],
       creator: "@abdtriedcoding",
     },
-    icons,
-    metadataBase: new URL(process.env.NEXT_PUBLIC_DOMAIN as string),
-    ...(noIndex && {
-      robots: {
-        index: false,
-        follow: false,
-      },
-    }),
+    icons: {
+      icon: [
+        { url: "/logo.ico", media: "(prefers-color-scheme: light)" },
+        { url: "/logo-dark.ico", media: "(prefers-color-scheme: dark)" },
+      ],
+    },
+    robots: noIndex
+      ? { index: false, follow: false }
+      : { index: true, follow: true },
+    metadataBase: new URL(siteUrl),
   };
 }

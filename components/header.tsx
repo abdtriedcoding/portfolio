@@ -1,13 +1,24 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
 import Navbar from "@/components/nav/navbar";
-import ThemeSwitch from "@/components/misc/(theme)/theme-switch";
 
 export const Header = () => {
+  const path = usePathname();
+
+  if (path === "/") return null;
+
   return (
-    <header className="flex">
+    <header className="flex flex-col gap-5 border-b border-line py-6 sm:flex-row sm:items-center sm:justify-between">
+      <Link
+        href="/"
+        className="editorial-link font-display text-xl hover:text-cobalt"
+      >
+        Home
+      </Link>
       <Navbar />
-      <div className="ml-auto">
-        <ThemeSwitch />
-      </div>
     </header>
   );
 };

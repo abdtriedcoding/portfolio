@@ -35,3 +35,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design review runtime and soft-deleted files
+/.trash/
+/.impeccable/mocks/
+/.impeccable/questions/
+/.impeccable/review/
+.env*

@@ -1,49 +1,51 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 
-import { NavMenu } from "./navmenu";
-
 const navItems = [
-  { name: "~", href: "/" },
-  { name: "about", href: "/about" },
-  { name: "skills", href: "/skills" },
+  { name: "Work", href: "/work" },
+  { name: "About", href: "/about" },
+  { name: "Skills", href: "/skills" },
+  { name: "Questions", href: "/faqs" },
+  { name: "Tooling", href: "/uses" },
 ];
 
 const NavBar = () => {
   const path = usePathname();
 
+  if (path === "/") return null;
+
   return (
-    <div className="flex items-center shrink-0">
-      <nav className="flex gap-2 rounded-3xl px-1 py-2">
-        {navItems.map(({ name, href }) => (
-          <div key={name + href}>
-            <Link
-              className={
-                "relative transition-all transform-gpu rounded-full px-3 py-2 " +
-                (path == href ? "" : "hover:opacity-50")
-              }
-              href={href}
-            >
-              {path == href && (
-                <motion.div
-                  layoutId="active"
-                  className="backdrop-blur-sm bg-[#f5f5f5] dark:bg-black/30 absolute inset-0"
-                  style={{
-                    borderRadius: 9999,
-                  }}
-                  transition={{ type: "spring", duration: "0.6" }}
-                />
-              )}
-              <span className="relative z-10">{name}</span>
-            </Link>
-          </div>
-        ))}
-        <NavMenu />
-      </nav>
-    </div>
+    <nav
+      aria-label="Primary"
+      className="flex items-center gap-4 overflow-x-auto whitespace-nowrap text-sm sm:gap-7"
+    >
+      {navItems.map(({ name, href }) => {
+        const active = path === href;
+        return (
+          <Link
+            key={href}
+            href={href}
+            aria-current={active ? "page" : undefined}
+            className={
+              "inline-flex items-center gap-1.5 border-b-2 pb-1 " +
+              (active
+                ? "border-cobalt text-cobalt"
+                : "border-transparent text-muted hover:border-cobalt hover:text-ink")
+            }
+          >
+            {active && (
+              <span
+                aria-hidden="true"
+                className="inline-block h-1.5 w-1.5 bg-coral"
+              />
+            )}
+            {name}
+          </Link>
+        );
+      })}
+    </nav>
   );
 };
 
